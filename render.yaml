@@ -1,0 +1,12 @@
+# Render Blueprint (must sit at the repo root).
+# In Render: New + → Blueprint → pick your repo → Apply.
+# Builds the Dockerfile and runs the container. Render injects PORT automatically.
+services:
+  - type: web
+    name: fish-io-server
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true

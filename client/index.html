@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Fish.io — Eat & Grow</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- connection status -->
+<div id="status" class="status"></div>
+
+<!-- ================= LOBBY ================= -->
+<div id="lobby" class="screen">
+  <div class="panel">
+    <h1>🐟 Fish.io</h1>
+    <div class="sub">Eat smaller fish. Don't get eaten. Get huge.</div>
+
+    <label for="nick">Your nickname</label>
+    <input id="nick" type="text" maxlength="14" placeholder="Hungry Fish" autocomplete="off">
+
+    <button id="quickPlay" class="btn-primary">▶ Quick Play (Main Reef)</button>
+
+    <div class="divider">or join a room</div>
+    <div class="rooms" id="roomList">
+      <div class="rooms-empty">Loading rooms…</div>
+    </div>
+
+    <div class="divider">or create your own</div>
+    <div class="row">
+      <input id="roomName" type="text" maxlength="22" placeholder="Room name" autocomplete="off">
+      <button id="createBtn">Create</button>
+    </div>
+
+    <div class="err" id="lobbyErr"></div>
+  </div>
+</div>
+
+<!-- ================= DEATH ================= -->
+<div id="death" class="screen hidden">
+  <div class="panel">
+    <h1>You got eaten!</h1>
+    <div id="deathBy" class="sub"></div>
+    <div class="bigscore" id="deathScore">0</div>
+    <div class="sub">final size</div>
+    <button id="respawnBtn" class="btn-primary">Respawn</button>
+    <button id="toLobbyBtn" class="ghost" style="width:100%;margin-top:10px;">Back to lobby</button>
+    <div class="hint">Tip: bigger fish are slower — use it to dodge.</div>
+  </div>
+</div>
+
+<!-- in-game leave button -->
+<button id="leaveBtn" style="display:none;">Leave ✕</button>
+
+<script src="config.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

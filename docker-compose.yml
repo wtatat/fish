@@ -1,0 +1,11 @@
+# Local Docker run:  docker compose up --build
+# Then open http://localhost:3000
+services:
+  fish:
+    build: .
+    image: fish-io
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+    restart: unless-stopped
